@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет - Аква-Вита</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .profile-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .profile-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .profile-header h1 {
+            color: #1e40af;
+            margin: 0;
+        }
+        
+        .edit-btn, .save-btn, .cancel-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .edit-btn {
+            background: #3b82f6;
+            color: white;
+        }
+        
+        .edit-btn:hover {
+            background: #2563eb;
+        }
+        
+        .save-btn {
+            background: #10b981;
+            color: white;
+            display: none;
+        }
+        
+        .save-btn:hover {
+            background: #059669;
+        }
+        
+        .cancel-btn {
+            background: #6b7280;
+            color: white;
+            display: none;
+            margin-left: 10px;
+        }
+        
+        .cancel-btn:hover {
+            background: #4b5563;
+        }
+        
+        .profile-form {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            margin-bottom: 8px;
+            color: #374151;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+        
+        .form-group input:disabled,
+        .form-group textarea:disabled {
+            background: #f9fafb;
+            cursor: not-allowed;
+        }
+        
+        .form-group .readonly-value {
+            padding: 12px;
+            background: #f9fafb;
+            border: 2px solid #e5e7eb;
+            border-radius: 6px;
+            color: #6b7280;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #6b7280;
+        }
+        
+        .error-message {
+            background: #fee2e2;
+            color: #dc2626;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <a href="index.html">Аква-Вита</a>
+                </div>
+                <ul class="nav-list">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="about.html">О нас</a></li>
+                    <li><a href="promotions.html">Акции</a></li>
+                    <li><a href="reviews.html">Отзывы</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="auth.html" class="auth-btn">Войти</a>
+                    <a href="profile.html" class="profile-icon" style="display: none;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Личный кабинет -->
+    <div class="profile-container">
+        <div class="profile-header">
+            <h1>Личный кабинет</h1>
+            <div>
+                <button class="edit-btn" onclick="enableEdit()">Редактировать</button>
+                <button class="save-btn" onclick="saveProfile()">Сохранить</button>
+                <button class="cancel-btn" onclick="cancelEdit()">Отмена</button>
+            </div>
+        </div>
+        
+        <div id="error-message" class="error-message" style="display: none;"></div>
+        
+        <div id="loading" class="loading">Загрузка данных...</div>
+        
+        <form id="profile-form" class="profile-form" style="display: none;">
+            <div class="form-group">
+                <label>Имя *</label>
+                <input type="text" id="name" name="name" required disabled>
+            </div>
+            
+            <div class="form-group">
+                <label>Фамилия *</label>
+                <input type="text" id="surname" name="surname" required disabled>
+            </div>
+            
+            <div class="form-group">
+                <label>Email *</label>
+                <input type="email" id="email" name="email" required disabled>
+            </div>
+            
+            <div class="form-group">
+                <label>Телефон *</label>
+                <input type="tel" id="phone" name="phone" required disabled>
+            </div>
+            
+            <div class="form-group">
+                <label>Адрес</label>
+                <textarea id="address" name="address" rows="3" disabled></textarea>
+            </div>
+            
+            <div class="form-group">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="newsletter" name="newsletter" disabled>
+                    <label for="newsletter">Подписка на рассылку</label>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Дата регистрации</label>
+                <div class="readonly-value" id="registration_date"></div>
+            </div>
+            
+            <div class="form-group">
+                <label>Бонусные баллы</label>
+                <div class="readonly-value" id="bonus_points">0</div>
+            </div>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        let isEditing = false;
+        let originalData = {};
+        
+        // Загружаем данные пользователя при загрузке страницы
+        document.addEventListener('DOMContentLoaded', async function() {
+            checkAuth();
+            await loadUserProfile();
+        });
+        
+        async function loadUserProfile() {
+            const currentUserStr = sessionStorage.getItem('currentUser');
+            if (!currentUserStr) {
+                window.location.href = 'auth.html';
+                return;
+            }
+            
+            const currentUser = JSON.parse(currentUserStr);
+            
+            try {
+                const response = await fetch(`api/get_user.php?id=${currentUser.id}`);
+                const result = await response.json();
+                
+                if (result.success) {
+                    displayUserData(result.user);
+                } else {
+                    showError(result.message || 'Ошибка загрузки данных');
+                }
+            } catch (error) {
+                console.error('Ошибка:', error);
+                showError('Ошибка при загрузке данных пользователя');
+            }
+        }
+        
+        function displayUserData(user) {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('profile-form').style.display = 'grid';
+            
+            document.getElementById('name').value = user.name || '';
+            document.getElementById('surname').value = user.surname || '';
+            document.getElementById('email').value = user.email || '';
+            document.getElementById('phone').value = user.phone || '';
+            document.getElementById('address').value = user.address || '';
+            document.getElementById('newsletter').checked = user.newsletter == 1;
+            
+            const regDate = user.registration_date ? new Date(user.registration_date).toLocaleDateString('ru-RU') : 'Не указано';
+            document.getElementById('registration_date').textContent = regDate;
+            document.getElementById('bonus_points').textContent = user.bonus_points || 0;
+            
+            originalData = { ...user };
+        }
+        
+        function enableEdit() {
+            isEditing = true;
+            document.querySelectorAll('#profile-form input, #profile-form textarea').forEach(input => {
+                if (input.type !== 'checkbox') {
+                    input.disabled = false;
+                } else {
+                    input.disabled = false;
+                }
+            });
+            
+            document.querySelector('.edit-btn').style.display = 'none';
+            document.querySelector('.save-btn').style.display = 'inline-block';
+            document.querySelector('.cancel-btn').style.display = 'inline-block';
+        }
+        
+        function cancelEdit() {
+            isEditing = false;
+            displayUserData(originalData);
+            
+            document.querySelectorAll('#profile-form input, #profile-form textarea').forEach(input => {
+                input.disabled = true;
+            });
+            
+            document.querySelector('.edit-btn').style.display = 'inline-block';
+            document.querySelector('.save-btn').style.display = 'none';
+            document.querySelector('.cancel-btn').style.display = 'none';
+            
+            hideError();
+        }
+        
+        async function saveProfile() {
+            const currentUserStr = sessionStorage.getItem('currentUser');
+            if (!currentUserStr) {
+                window.location.href = 'auth.html';
+                return;
+            }
+            
+            const currentUser = JSON.parse(currentUserStr);
+            
+            const formData = {
+                id: currentUser.id,
+                name: document.getElementById('name').value,
+                surname: document.getElementById('surname').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                address: document.getElementById('address').value,
+                newsletter: document.getElementById('newsletter').checked
+            };
+            
+            // Валидация
+            if (!formData.name || !formData.surname || !formData.email || !formData.phone) {
+                showError('Все обязательные поля должны быть заполнены');
+                return;
+            }
+            
+            try {
+                const response = await fetch('api/update_user.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    // Обновляем данные в sessionStorage
+                    sessionStorage.setItem('currentUser', JSON.stringify(result.user));
+                    originalData = { ...result.user };
+                    
+                    // Обновляем кнопку авторизации
+                    updateAuthButton(result.user);
+                    
+                    cancelEdit();
+                    showNotification('Данные успешно сохранены!', 'success');
+                } else {
+                    showError(result.message || 'Ошибка при сохранении данных');
+                }
+            } catch (error) {
+                console.error('Ошибка:', error);
+                showError('Ошибка при сохранении данных');
+            }
+        }
+        
+        function showError(message) {
+            const errorDiv = document.getElementById('error-message');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+        }
+        
+        function hideError() {
+            document.getElementById('error-message').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
+
+
+
+

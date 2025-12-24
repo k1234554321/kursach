@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="images/лебедь.svg" type="image/svg+xml">
+    <title>Контакты - Аква-Вита</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="images/лебедь.svg" alt="Аква-Вита" class="logo-icon">
+                    <div class="logo-text">
+                        <h1>Аква-Вита</h1>
+                        <p>Доставка чистой воды</p>
+                    </div>
+                </div>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="promotions.html">Акции</a></li>
+                        <li><a href="about.html">О компании</a></li>
+                        <li><a href="contacts.html" class="active">Контакты</a></li>
+                        <li><a href="reviews.html">Отзывы</a></li>
+                        <li><a href="auth.html" class="auth-btn">Войти</a></li>
+                        <li><a href="profile.html" class="profile-icon" style="display: none; margin-left: 10px;" title="Личный кабинет">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Заголовок страницы -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Контакты</h1>
+            <p>Свяжитесь с нами любым удобным способом</p>
+        </div>
+    </section>
+
+    <section class="contact-info-section">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <h3>Телефоны</h3>
+                    <div class="contact-details">
+                        <p><strong>Основной:</strong> +79198679620</p>
+                        <p><strong>Мобильный:</strong> +79198679620</p>
+                        <p><strong>Бесплатный:</strong> +79198679620</p>
+                    </div>
+                    <p class="contact-note">Звонки принимаем ежедневно с 8:00 до 22:00</p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">📧</div>
+                    <h3>Email</h3>
+                    <div class="contact-details">
+                        <p><strong>Общие вопросы:</strong> info@akva-vita.ru</p>
+                        <p><strong>Заказы:</strong> orders@akva-vita.ru</p>
+                        <p><strong>Поддержка:</strong> support@akva-vita.ru</p>
+                    </div>
+                    <p class="contact-note">Отвечаем в течение 2 часов</p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
+                    <h3>Адрес</h3>
+                    <div class="contact-details">
+                        <p><strong>Производство:</strong> Солнечная ул., 9, село Нежинка</p>
+                    </div>
+                    <p class="contact-note">Бесплатная доставка в радиусе 20 км</p>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">🕒</div>
+                    <h3>Режим работы</h3>
+                    <div class="contact-details">
+                        <p><strong>Пн-Пт:</strong> 8:00 - 22:00</p>
+                        <p><strong>Сб-Вс:</strong> 9:00 - 21:00</p>
+                        <p><strong>Доставка:</strong> Круглосуточно</p>
+                    </div>
+                    <p class="contact-note">Экстренные заказы принимаем 24/7</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Форма обратной связи -->
+    <section class="contact-form-section">
+        <div class="container">
+            <div class="form-container">
+                <h2>Напишите нам</h2>
+                <form class="contact-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contact-name">Имя *</label>
+                            <input type="text" id="contact-name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-email">Email *</label>
+                            <input type="email" id="contact-email" name="email" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contact-phone">Телефон</label>
+                            <input type="tel" id="contact-phone" name="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-subject">Тема</label>
+                            <select id="contact-subject" name="subject">
+                                <option value="">Выберите тему</option>
+                                <option value="order">Вопрос по заказу</option>
+                                <option value="delivery">Вопрос по доставке</option>
+                                <option value="quality">Качество продукции</option>
+                                <option value="cooperation">Сотрудничество</option>
+                                <option value="other">Другое</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-message">Сообщение *</label>
+                        <textarea id="contact-message" name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Отправить сообщение</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Дополнительные способы связи -->
+    <section class="additional-contacts">
+        <div class="container">
+            <h2>Дополнительные способы связи</h2>
+            <div class="additional-contacts-grid">
+                <div class="contact-method">
+                    <div class="method-icon">💬</div>
+                    <h3>Онлайн-чат</h3>
+                    <p>Быстрая связь с оператором в режиме реального времени</p>
+                    <button class="btn btn-outline">Открыть чат</button>
+                </div>
+                <div class="contact-method">
+                    <div class="method-icon">📱</div>
+                    <h3>WhatsApp</h3>
+                    <p>Отправляйте заказы и вопросы через WhatsApp</p>
+                    <a href="https://web.whatsapp.com/" class="btn btn-outline">Написать в WhatsApp</a>
+                </div>
+                <div class="contact-method">
+                    <div class="method-icon">📧</div>
+                    <h3>Telegram</h3>
+                    <p>Подпишитесь на наш канал для получения акций и новостей</p>
+                    <a href="https://web.telegram.org/" class="btn btn-outline">Подписаться</a>
+                </div>
+                <div class="contact-method">
+                    <div class="method-icon">🌐</div>
+                    <h3>Социальные сети</h3>
+                    <p>Следите за нами в социальных сетях</p>
+                    <div class="social-links">
+                        <a href="https://vk.com" class="social-link">VK</a>
+                        <a href="#" class="social-link">Instagram</a>
+                        <a href="#" class="social-link">Facebook</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Зоны доставки -->
+    <section class="delivery-zones">
+        <div class="container">
+            <h2>Зоны доставки</h2>
+            <div class="zones-grid">
+                <div class="zone-card">
+                    <h3>🚚 Бесплатная доставка</h3>
+                    <ul>
+                        <li>Нежинка</li>
+                        <li>Ленинский район</li>
+                        <li>Пригородный</li>
+                    </ul>
+                </div>
+                <div class="zone-card">
+                    <h3>💰 Доставка 200 ₽</h3>
+                    <ul>
+                        <li>Промышленный район</li>
+                        <li>Дзержинский район</li>
+                    </ul>
+                </div>
+                    <p class="zone-note">Стоимость доставки уточняйте у оператора</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+        <div class="container">
+            <h2>Часто задаваемые вопросы</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <h3>Как заказать воду?</h3>
+                    <p>Вы можете заказать воду по телефону или через сайт. Минимальный заказ - 1 бутыль.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Сколько стоит доставка?</h3>
+                    <p>За городом доставка воды варьируется от 1000 ₽. В городе - от 200 ₽.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Какое время доставки?</h3>
+                    <p>Стандартная доставка в течение 2-4 часов. Возможна доставка в удобное для вас время.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Можно ли вернуть пустые бутыли?</h3>
+                    <p>Да, мы принимаем пустые бутыли обратно. За каждую бутыль возвращаем 50 ₽.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Карта -->
+    <section class="map-section">
+        <div class="container">
+            <h2>Мы на карте</h2>
+            <div class="map-placeholder">
+                <script type="text/javascript" charset="utf-8" async src="https://api-maps.yandex.ru/services/constructor/1.0/js/?um=constructor%3A9e451a3fc7a084c2129cbacfb23aaf46c5dd79b32d7829639f01da7b25ad8e09&amp;width=1056&amp;height=352&amp;lang=ru_RU&amp;scroll=true"></script>
+                <p>📍 Адрес: Солнечная ул., 9, село Нежинка</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <div class="footer-photo">
+                        <img src="images/лебедь.svg" alt="Аква-Вита">
+                    </div>
+                </div>
+                <div class="footer-center">
+                    <h3>Аква-Вита</h3>
+                    <p>Доставка чистой воды</p>
+                    <div class="contact-info">
+                        <p>📞 +79198679620</p>
+                        <p>📧 info@akva-vita.ru</p>
+                        <p>📍 Солнечная ул., 9, село Нежинка</p>
+                    </div>
+                </div>
+                <div class="footer-right">
+                    <h4>Способы оплаты</h4>
+                    <div class="payment-methods">
+                        <div class="payment-image">
+                            <img src="images/payment1.svg" alt="MasterCard">
+                        </div>
+                        <div class="payment-image">
+                            <img src="images/payment2.svg" alt="Visa">
+                        </div>
+                        <div class="payment-image">
+                            <img src="images/payment3.svg" alt="МИР">
+                        </div>
+                        <div class="payment-image">
+                            <img src="images/payment4.svg" alt="Наличные">
+                        </div>
+                    </div>
+                    <p>MasterCard, Visa, МИР, наличные</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Аква-Вита. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

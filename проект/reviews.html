@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="images/лебедь.svg" type="image/svg+xml">
+    <title>Отзывы клиентов - Аква-Вита</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="images/лебедь.svg" alt="Аква-Вита" class="logo-icon">
+                    <div class="logo-text">
+                        <h1>Аква-Вита</h1>
+                        <p>Доставка чистой воды</p>
+                    </div>
+                </div>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="promotions.html">Акции</a></li>
+                        <li><a href="about.html">О компании</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                        <li><a href="reviews.html" class="active">Отзывы</a></li>
+                        <li><a href="auth.html" class="auth-btn">Войти</a></li>
+                        <li><a href="profile.html" class="profile-icon" style="display: none; margin-left: 10px;" title="Личный кабинет">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Заголовок страницы -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Отзывы наших клиентов</h1>
+            <p>Мнения тех, кто уже пользуется нашими услугами</p>
+        </div>
+    </section>
+
+    <!-- Статистика отзывов -->
+    <section class="reviews-stats">
+        <div class="container">
+            <div class="stats-overview">
+                <div class="overall-rating">
+                    <div class="rating-number">4.9</div>
+                    <div class="rating-stars">⭐⭐⭐⭐⭐</div>
+                    <div class="rating-text">Средняя оценка</div>
+                    <div class="total-reviews">на основе 127 отзывов</div>
+                </div>
+                <div class="rating-breakdown">
+                    <div class="rating-bar">
+                        <span>5 звезд</span>
+                        <div class="bar">
+                            <div class="bar-fill" style="width: 85%"></div>
+                        </div>
+                        <span>108</span>
+                    </div>
+                    <div class="rating-bar">
+                        <span>4 звезды</span>
+                        <div class="bar">
+                            <div class="bar-fill" style="width: 12%"></div>
+                        </div>
+                        <span>15</span>
+                    </div>
+                    <div class="rating-bar">
+                        <span>3 звезды</span>
+                        <div class="bar">
+                            <div class="bar-fill" style="width: 2%"></div>
+                        </div>
+                        <span>3</span>
+                    </div>
+                    <div class="rating-bar">
+                        <span>2 звезды</span>
+                        <div class="bar">
+                            <div class="bar-fill" style="width: 1%"></div>
+                        </div>
+                        <span>1</span>
+                    </div>
+                    <div class="rating-bar">
+                        <span>1 звезда</span>
+                        <div class="bar">
+                            <div class="bar-fill" style="width: 0%"></div>
+                        </div>
+                        <span>0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Форма добавления отзыва -->
+    <section class="add-review-section">
+        <div class="container">
+            <h2>Оставить отзыв</h2>
+            <form class="review-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="review-name">Имя *</label>
+                        <input type="text" id="review-name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="review-email">Email *</label>
+                        <input type="email" id="review-email" name="email" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="review-rating">Оценка *</label>
+                    <div class="rating-input">
+                        <input type="radio" id="star1" name="rating" value="1" required>
+                        <label for="star1">⭐</label>
+                        <input type="radio" id="star2" name="rating" value="2">
+                        <label for="star2">⭐⭐</label>
+                        <input type="radio" id="star3" name="rating" value="3">
+                        <label for="star3">⭐⭐⭐</label>
+                        <input type="radio" id="star4" name="rating" value="4">
+                        <label for="star4">⭐⭐⭐⭐</label>
+                        <input type="radio" id="star5" name="rating" value="5">
+                        <label for="star5">⭐⭐⭐⭐⭐</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="review-title">Заголовок отзыва</label>
+                    <input type="text" id="review-title" name="title" placeholder="Краткое описание вашего опыта">
+                </div>
+                <div class="form-group">
+                    <label for="review-text">Ваш отзыв *</label>
+                    <textarea id="review-text" name="text" rows="5" required placeholder="Поделитесь своим опытом использования наших услуг"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Опубликовать отзыв</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Фильтры отзывов -->
+    <section class="reviews-filters">
+        <div class="container">
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="rating-filter">Фильтр по оценке:</label>
+                    <select id="rating-filter">
+                        <option value="">Все оценки</option>
+                        <option value="5">5 звезд</option>
+                        <option value="4">4 звезды</option>
+                        <option value="3">3 звезды</option>
+                        <option value="2">2 звезды</option>
+                        <option value="1">1 звезда</option>
+                    </select>
+                </div>
+                <button id="reset-filters" class="btn btn-outline">Сбросить фильтры</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Список отзывов -->
+    <section class="reviews-list">
+        <div class="container">
+            <div class="reviews-grid" id="reviews-container">
+                <!-- Отзыв 1 -->
+                <div class="review-card" data-rating="5">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <h3>Анна Петрова</h3>
+                            <div class="review-date">15.12.2024</div>
+                        </div>
+                        <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <h4 class="review-title">Отличная вода и быстрая доставка!</h4>
+                    <p class="review-text">Заказываю воду уже больше года, и ни разу не было проблем. Вода всегда свежая, вкусная, доставляют вовремя. Особенно нравится, что можно заказать в любое время дня и ночи. Рекомендую всем!</p>
+                    <div class="review-footer">
+                        <button class="helpful-btn" data-helpful="15">
+                            👍 Полезно (15)
+                        </button>
+                        <button class="reply-btn">Ответить</button>
+                    </div>
+                </div>
+
+                <!-- Отзыв 2 -->
+                <div class="review-card" data-rating="5">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <h3>Михаил Иванов</h3>
+                            <div class="review-date">12.12.2024</div>
+                        </div>
+                        <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <h4 class="review-title">Качественный сервис</h4>
+                    <p class="review-text">Очень доволен качеством обслуживания. Цены приемлемые, а вода действительно качественная. Заказываю для офиса, доставляют всегда в срок. Сотрудники вежливые и профессиональные.</p>
+                    <div class="review-footer">
+                        <button class="helpful-btn" data-helpful="8">
+                            👍 Полезно (8)
+                        </button>
+                        <button class="reply-btn">Ответить</button>
+                    </div>
+                </div>
+
+                <!-- Отзыв 3 -->
+                <div class="review-card" data-rating="5">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <h3>Елена Сидорова</h3>
+                            <div class="review-date">10.12.2024</div>
+                        </div>
+                        <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <h4 class="review-title">Заказываю воду в офис</h4>
+                    <p class="review-text">Заказываю воду в офис уже полгода. Всегда свежая, доставляют быстро. Особенно удобно, что можно оформить регулярную доставку. Цены не кусаются, качество отличное.</p>
+                    <div class="review-footer">
+                        <button class="helpful-btn" data-helpful="12">
+                            👍 Полезно (12)
+                        </button>
+                        <button class="reply-btn">Ответить</button>
+                    </div>
+                </div>
+
+                <!-- Отзыв 4 -->
+                <div class="review-card" data-rating="4">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <h3>Дмитрий Козлов</h3>
+                            <div class="review-date">08.12.2024</div>
+                        </div>
+                        <div class="review-rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <h4 class="review-title">Хороший сервис</h4>
+                    <p class="review-text">В целом доволен. Вода качественная, доставка быстрая. Единственное - иногда приходится ждать дольше заявленного времени, но это не критично.</p>
+                    <div class="review-footer">
+                        <button class="helpful-btn" data-helpful="5">
+                            👍 Полезно (5)
+                        </button>
+                        <button class="reply-btn">Ответить</button>
+                    </div>
+                </div>
+
+                <!-- Отзыв 5 -->
+                <div class="review-card" data-rating="5">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <h3>Ольга Морозова</h3>
+                            <div class="review-date">05.12.2024</div>
+                        </div>
+                        <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <h4 class="review-title">Лучшая компания по доставке воды!</h4>
+                    <p class="review-text">Попробовала много компаний, но остановилась на Аква-Вита. Лучшее соотношение цена-качество. Вода вкусная, доставляют быстро, цены не завышены. Рекомендую!</p>
+                    <div class="review-footer">
+                        <button class="helpful-btn" data-helpful="20">
+                            👍 Полезно (20)
+                        </button>
+                        <button class="reply-btn">Ответить</button>
+                    </div>
+                </div>
+
+                <!-- Отзыв 6 -->
+                <div class="review-card" data-rating="5">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <h3>Сергей Волков</h3>
+                            <div class="review-date">03.12.2024</div>
+                        </div>
+                        <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <h4 class="review-title">Отличная работа</h4>
+                    <p class="review-text">Заказываю воду для семьи уже 2 года. Никаких нареканий нет. Вода всегда свежая, доставляют в удобное время. Спасибо за качественный сервис!</p>
+                    <div class="review-footer">
+                        <button class="helpful-btn" data-helpful="7">
+                            👍 Полезно (7)
+                        </button>
+                        <button class="reply-btn">Ответить</button>
+                    </div>
+                </div>
+
+                <!-- Отзыв 7 -->
+                <div class="review-card" data-rating="4">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <h3>Ирина Соколова</h3>
+                            <div class="review-date">01.12.2024</div>
+                        </div>
+                        <div class="review-rating">⭐⭐⭐⭐</div>
+                    </div>
+                    <h4 class="review-title">Хорошо, но есть нюансы</h4>
+                    <p class="review-text">Вода качественная, доставка работает. Но хотелось бы больше вариантов времени доставки. В остальном все устраивает.</p>
+                    <div class="review-footer">
+                        <button class="helpful-btn" data-helpful="3">
+                            👍 Полезно (3)
+                        </button>
+                        <button class="reply-btn">Ответить</button>
+                    </div>
+                </div>
+
+                <!-- Отзыв 8 -->
+                <div class="review-card" data-rating="5">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <h3>Александр Новиков</h3>
+                            <div class="review-date">28.11.2024</div>
+                        </div>
+                        <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <h4 class="review-title">Профессиональный подход</h4>
+                    <p class="review-text">Заказываю для небольшого офиса. Всегда доставляют вовремя, вода качественная. Сотрудники вежливые, цены адекватные. Рекомендую!</p>
+                    <div class="review-footer">
+                        <button class="helpful-btn" data-helpful="9">
+                            👍 Полезно (9)
+                        </button>
+                        <button class="reply-btn">Ответить</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Пагинация -->
+    <section class="pagination-section">
+        <div class="container">
+            <div class="pagination">
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <button class="page-btn">4</button>
+                <button class="page-btn">5</button>
+                <button class="page-btn next">Следующая →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Карта -->
+    <section class="map-section">
+        <div class="container">
+            <h2>Мы на карте</h2>
+            <div class="map-placeholder">
+                <script type="text/javascript" charset="utf-8" async src="https://api-maps.yandex.ru/services/constructor/1.0/js/?um=constructor%3A9e451a3fc7a084c2129cbacfb23aaf46c5dd79b32d7829639f01da7b25ad8e09&amp;width=1056&amp;height=352&amp;lang=ru_RU&amp;scroll=true"></script>
+                <p>📍 Адрес: Солнечная ул., 9, село Нежинка</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <div class="footer-photo">
+                        <img src="images/лебедь.svg" alt="Аква-Вита">
+                    </div>
+                </div>
+                <div class="footer-center">
+                    <h3>Аква-Вита</h3>
+                    <p>Доставка чистой воды</p>
+                    <div class="contact-info">
+                        <p>📞 +79198679620</p>
+                        <p>📧 info@akva-vita.ru</p>
+                        <p>📍 Солнечная ул., 9, село Нежинка</p>
+                    </div>
+                </div>
+                <div class="footer-right">
+                    <h4>Способы оплаты</h4>
+                    <div class="payment-methods">
+                        <div class="payment-image">
+                            <img src="images/payment1.svg" alt="MasterCard">
+                        </div>
+                        <div class="payment-image">
+                            <img src="images/payment2.svg" alt="Visa">
+                        </div>
+                        <div class="payment-image">
+                            <img src="images/payment3.svg" alt="МИР">
+                        </div>
+                        <div class="payment-image">
+                            <img src="images/payment4.svg" alt="Наличные">
+                        </div>
+                    </div>
+                    <p>MasterCard, Visa, МИР, наличные</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Аква-Вита. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
